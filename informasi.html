@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Informasi</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+   <style>
+        body {
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #00d2ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white; min-height: 100vh; font-family: 'sans-serif';
+        }
+        @keyframes gradientBG { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2); padding: 50px; }
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .nav-link:hover { color: #00d2ff !important; transform: scale(1.1); transition: 0.3s; }
+        .glass-stat { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; text-align: center; }
+        .timeline-box { border-left: 2px solid #00d2ff; padding-left: 20px; position: relative; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent p-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">PORTOFOLIO</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="karya.html">Karya</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="media.html">Media</a></li>
+                    <li class="nav-item"><a class="nav-link" href="informasi.html">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container my-5">
+        <h3 class="mb-4">Statistik & Layanan</h3>
+        <div class="row g-3 mb-5">
+            <div class="col-md-3"><div class="glass-stat"><h2>15</h2><p>Proyek</p></div></div>
+            <div class="col-md-3"><div class="glass-stat"><h2>10</h2><p>Klien</p></div></div>
+            <div class="col-md-3"><div class="glass-stat"><h2>2</h2><p>Tahun</p></div></div>
+            <div class="col-md-3"><div class="glass-stat"><h2>100%</h2><p>Kepuasan</p></div></div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h4>Timeline Perkembangan</h4>
+                <div class="timeline-box">
+                    <p><strong>2024:</strong> Mulai Belajar Framework</p>
+                    <p><strong>2023:</strong> Mahir HTML/CSS</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h4>Pertanyaan Umum</h4>
+                <div class="accordion" id="faq">
+                    <div class="accordion-item bg-transparent border-light">
+                        <button class="accordion-button bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#f1">Apa saja layanannya?</button>
+                        <div id="f1" class="accordion-collapse collapse show"><div class="accordion-body text-white-50">Pembuatan web statis, desain UI/UX, dan optimasi performa.</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="bootstrap.bundle.min.js"></script>
+</body>
+</html>

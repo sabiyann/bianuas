@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Portofolio</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #00d2ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white; min-height: 100vh; font-family: 'sans-serif';
+        }
+        @keyframes gradientBG { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2); padding: 50px; }
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .nav-link:hover { color: #00d2ff !important; transform: scale(1.1); transition: 0.3s; }
+    
+
+#profession {
+  color: #00d4ff;
+  border-right: 3px solid #00d4ff; /* Efek kursor */
+  padding-right: 5px;
+  animation: blink 0.7s infinite;
+}
+
+/* Animasi Kursor Berkedip */
+@keyframes blink {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: #00d4ff; }
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent p-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">PORTOFOLIO</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="karya.html">Karya</a></li>
+                    <li class="nav-item"><a class="nav-link" href="media.html">Media</a></li>
+                    <li class="nav-item"><a class="nav-link" href="informasi.html">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container d-flex align-items-center justify-content-center" style="height: 80vh;">
+        <div class="glass text-center floating shadow-lg">
+            <h1 class="display-2 fw-bold">Welcome Bray</h1>
+            <p class="lead">Portofolio Seorang Mahasiswa </p>
+            <div class="container">
+  <h5>Saya adalah seorang <span id="profession"></span></h5>
+</div>
+            <hr class="bg-white">
+            <a href="profile.html" class="btn btn-outline-info rounded-pill px-5">Kenali Saya Lebih Dalam</a>
+        </div>
+    </div>
+    <script src="bootstrap.bundle.min.js"></script>
+    <script>const textElement = document.getElementById("profession");
+const professions = ["Manusia", "Bisa Bernafas", "Jiwa abstrak", "Normal"];
+
+let professionIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+let typeSpeed = 150;
+
+function type() {
+  const currentFullText = professions[professionIndex];
+  
+  if (isDeleting) {
+    // Menghapus karakter
+    textElement.textContent = currentFullText.substring(0, charIndex - 1);
+    charIndex--;
+    typeSpeed = 50; // Lebih cepat saat menghapus
+  } else {
+    // Menambah karakter
+    textElement.textContent = currentFullText.substring(0, charIndex + 1);
+    charIndex++;
+    typeSpeed = 150;
+  }
+
+  // Logika berpindah kata
+  if (!isDeleting && charIndex === currentFullText.length) {
+    isDeleting = true;
+    typeSpeed = 2000; // Jeda saat kata sudah lengkap
+  } else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    professionIndex = (professionIndex + 1) % professions.length;
+    typeSpeed = 500;
+  }
+
+  setTimeout(type, typeSpeed);
+}
+
+// Jalankan fungsi saat halaman dimuat
+document.addEventListener("DOMContentLoaded", type);</script>
+</body>
+</html>
